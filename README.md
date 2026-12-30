@@ -22,7 +22,8 @@ Naive charting of raw prices hides that. Adjusted closes, log returns, aligned c
 2. **Cache** processed tables so the notebooks run offline after the first pull
 3. **Teach** portfolio weights, quadratic risk, PCA, and least-squares factor models in order
 4. **Draw** the geometry: two-asset curves, sector heatmaps, scree plots, CAPM scatters, Brownian paths
-5. **Preview** \(\sqrt{\Delta t}\) scaling, quadratic variation, and GBM as the bridge to Track D–E
+5. **Continue** through Brownian motion, Ito integrals, Ito's lemma, and Black–Scholes
+6. **Check** each coding drill with a PASS/FAIL cell, or with `python scripts/check_exercise.py`
 
 <p align="center">
   <img src="reports/figures/fig2_two_asset_curve.png" alt="SPY-TLT portfolio mean-volatility curve as the equity weight moves from 0 to 1" width="720"/>
@@ -60,18 +61,27 @@ jupyter notebook notebooks/00_setup_and_first_plots.ipynb
 
 Processed data are already in `data/processed/`. Refresh with `python scripts/download_data.py`.
 
+To test a coding drill after you write it:
+
+```bash
+python scripts/check_exercise.py 06
+```
+
+Details: [`docs/practice.md`](docs/practice.md).
+
 ## Curriculum
 
 Work the notebooks in order. Full track notes live in [`docs/curriculum.md`](docs/curriculum.md).
 
 | Track | Status | Notebooks |
 |-------|--------|-----------|
-| A · Linear algebra | in this skeleton | `00`–`03` |
-| Bridge · Random walks | preview | `04` |
+| A · Linear algebra | ready | `00`–`03` |
+| D · Stochastic processes | ready | `04`–`05` |
+| E · Stochastic calculus | ready | `06`–`08` |
 | B · Probability and mean–variance | next | — |
 | C · Time series | planned | — |
-| D · Stochastic processes | planned | — |
-| E · Stochastic calculus | planned | — |
+
+Tracks D and E are in the repo now because they were the stated destination. Tracks B and C still fill the probability and time-series gap.
 
 <p align="center">
   <img src="reports/figures/fig4_sector_pca_scree.png" alt="Scree plot of sector ETF covariance eigenvalues" width="720"/>
@@ -108,8 +118,7 @@ Details: [`data/README.md`](data/README.md) and [`data/processed/README.md`](dat
 
 - Track B: return distributions, bootstrap CLT, efficient frontier, risk parity
 - Track C: ACF, random walk tests, rolling vol, a first GARCH notebook
-- Track D: Brownian construction, quadratic variation proofs by simulation
-- Track E: Ito integral, Ito's lemma, Black–Scholes hedge, Monte Carlo vs closed form
+- Stochastic volatility, jumps, and American exercise after the Black–Scholes drills
 - Optional: `arch`, QuantLib, and a small test that notebook outputs stay executable in CI
 
 ## How to reproduce
@@ -135,9 +144,10 @@ pytest -q
 
 ```
 quant-math/
-  notebooks/          learn-to-code lessons
-  src/quant_math/     loaders, returns, linear algebra, plot style
-  scripts/            download, notebook build, README figures
+  notebooks/          learn-to-code lessons with checkers
+  exercises/          student stubs and solutions
+  src/quant_math/     loaders, returns, linear algebra, stochastic tools, checkers
+  scripts/            download, notebook build, exercise checks, README figures
   data/processed/     committed parquet snapshot
   reports/figures/    hero figures
   docs/curriculum.md  Tracks A–E

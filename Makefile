@@ -24,6 +24,10 @@ figures:
 
 test:
 	$(BIN)/pytest -q
+	$(BIN)/python scripts/check_exercise.py --solutions
+
+check:
+	$(BIN)/python scripts/check_exercise.py
 
 reproduce: data figures test
 

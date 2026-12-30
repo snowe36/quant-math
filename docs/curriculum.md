@@ -26,16 +26,17 @@ The long goal is stochastic calculus for pricing and hedging. The path there is 
 
 ## Track D — Stochastic processes
 
-- Scaled random walks → Brownian motion
-- Geometric Brownian motion and why log returns appear
-- Quadratic variation as the reason Ito calculus is not ordinary calculus
+| Notebook | Math | You code |
+|----------|------|----------|
+| `04_random_walks_preview` | \(\sqrt{\Delta t}\) scaling, GBM cartoon | quadratic variation |
+| `05_brownian_motion` | definition of \(W\), independent increments | quadratic variation |
 
 ## Track E — Stochastic calculus
 
-- Ito integral as a limit of left-point sums
-- Ito's lemma on \(f(t, S_t)\)
-- Black–Scholes PDE from a hedged portfolio
-- Monte Carlo vs closed form
-- A first look at local vol / stochastic vol as modeling choices
+| Notebook | Math | You code |
+|----------|------|----------|
+| `06_ito_integral` | left-point sums, \(\int W\,dW = (W_T^2-T)/2\) | Ito sum |
+| `07_ito_lemma` | \(d(W^2)=2W\,dW+dt\), log of GBM | terminal GBM prices |
+| `08_black_scholes` | closed form and risk-neutral Monte Carlo | call formula and MC |
 
-Each later notebook should keep the same pattern: state the math, code it from NumPy, then check it against a library and a picture.
+Each notebook states the math, walks through the worked code, then asks you to write the function and run a checker. Practice notes: [`practice.md`](practice.md).
